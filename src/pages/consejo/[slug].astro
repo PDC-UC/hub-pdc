@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import TeamsMenu from '../../components/TeamsMenu.astro';
 import { getCargos } from '../../lib/cargos.js';
+import { getGuia } from '../../lib/guias.js';
 import consejo from '../../data/consejo.json';
 
 export function getStaticPaths() {
@@ -16,6 +17,7 @@ const { cargo, anterior, siguiente, total } = Astro.props;
 const { Content, data } = cargo;
 const esCoordinacion = cargo.slug === 'coordinacion';
 const materiales = data.materiales ?? [];
+const guia = getGuia(cargo.slug);
 const pad = (n) => String(n).padStart(2, '0');
 
 // Documentos útiles de la zona de coordinadores. Los enlaces externos se editan en src/data/consejo.json.
@@ -52,6 +54,22 @@ const documentos = [
         )}
         <Content />
       </div>
+
+      {!guia && (
+        <p class="nota" id="guia">La guía práctica de este cargo (primeros pasos, pro tips, ideas y herramientas) está en preparación.</p>
+      )}
+
+      {guia && (
+        <div class="bloque" id="guia">
+          <h2 class="h2">Guía del cargo</h2>
+          <nav class="guia-nav" aria-label="Secciones de la guía">
+            {guia.secciones.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+          </nav>
+          <div class="prose guia">
+            <guia.Content />
+          </div>
+        </div>
+      )}
 
       {esCoordinacion && (
         <div class="bloque" id="documentos">

@@ -348,3 +348,11 @@ a.acceso:hover { border-color: var(--ink); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Guía del cargo (contenido de los ayudantes) */
+.guia-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 8px; }
+.guia-nav a { padding: 8px 16px; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: 15px; font-weight: 500; }
+.guia-nav a:hover { background: var(--accent); color: #fff; }
+.prose.guia { margin-top: 24px; }
+.prose.guia h2 { font-size: 30px; margin-top: 48px; scroll-margin-top: 24px; }
+.prose.guia h2:first-child { margin-top: 0; }
