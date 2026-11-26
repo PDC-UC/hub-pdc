@@ -5,15 +5,15 @@ import { getCargos } from '../../lib/cargos.js';
 import { getGuia } from '../../lib/guias.js';
 import consejo from '../../data/consejo.json';
 
-export function getStaticPaths() {
-  const cargos = getCargos();
-  return cargos.map((c, i) => ({
-    params: { slug: c.slug },
-    props: { cargo: c, anterior: cargos[i - 1] ?? null, siguiente: cargos[i + 1] ?? null, total: cargos.length },
-  }));
-}
+export const prerender = false;
 
-const { cargo, anterior, siguiente, total } = Astro.props;
+const cargos = getCargos();
+const i = cargos.findIndex((c) => c.slug === Astro.params.slug);
+if (i < 0) return new Response('No encontrado', { status: 404 });
+const cargo = cargos[i];
+const anterior = cargos[i - 1] ?? null;
+const siguiente = cargos[i + 1] ?? null;
+const total = cargos.length;
 const { Content, data } = cargo;
 const esCoordinacion = cargo.slug === 'coordinacion';
 const materiales = data.materiales ?? [];

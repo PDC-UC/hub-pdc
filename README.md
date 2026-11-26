@@ -12,7 +12,7 @@ Casi todo el contenido son archivos de texto. No hace falta tocar el diseño.
 | Enlaces a informes y materiales de un cargo | arriba del mismo archivo, en `informes:` y `materiales:` |
 | Agregar un cargo nuevo | copiar un archivo de `src/content/cargos/`, cambiarle el nombre y el `orden` |
 | Lista de pastorales, campus y logos | `src/data/pastorales.json` |
-| Enlaces de la zona de coordinadores | `src/data/accesos.json` |
+| Enlaces de la Zona de Consejo (Airtable, Teams) | `src/data/consejo.json` y `src/data/teams.json` |
 | Correo e Instagram del pie de página | `src/data/sitio.json` |
 | Textos de páginas (Qué son, Cómo participar, Preguntas) | `src/pages/que-son.astro`, `como-participar.astro`, `preguntas.astro` |
 
@@ -58,3 +58,18 @@ Se abre en `http://localhost:4321`.
 3. En el proyecto: **Settings → Domains**, agrega tu dominio.
 4. Para un dominio `.cl`: en NIC Chile, en la sección de delegación del dominio, cambia los servidores de nombres (nameservers) por los que Vercel indica. Normalmente son `ns1.vercel-dns.com` y `ns2.vercel-dns.com`. Puede tardar desde minutos hasta 48 horas.
 5. Cuando el dominio funcione, cambia `site` en `astro.config.mjs` por la dirección real.
+
+## Clave de la Zona de Consejo
+
+Todo lo que empieza con `/consejo` pide usuario y clave (lo hace `src/middleware.js`). El resto del sitio es público.
+
+El usuario y la clave **no están en el código**: se guardan en Vercel, en *Settings → Environment Variables*, con estos nombres:
+
+- `CONSEJO_USUARIO`
+- `CONSEJO_CLAVE`
+
+Para cambiar la clave (por ejemplo en cada traspaso): se cambia el valor ahí y se vuelve a desplegar (*Deployments → Redeploy*). Si falta alguna de las dos variables, la zona queda cerrada para todos.
+
+Para probar en el computador: crea un archivo `.env` con esas dos líneas (no se sube a GitHub) y corre `npm run dev`.
+
+Ojo: las páginas de `/consejo` se generan en cada visita (no son archivos estáticos). Una página nueva dentro de `src/pages/consejo/` debe llevar `export const prerender = false;` al inicio, si no, quedaría sin clave.
